@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Restaurant Manager</title>
+  <style>
+    body {
+      font-family: Arial,sans-serif;
+      display: flex;
+      margin: 20px;
+      gap: 30px;
+    }
+    .section {
+      flex: 1;
+      padding: 15px;
+      border: 1px solid #ccc;
+      border-radius: 6px;
+    }
+    h2 {
+      margin-top: 0;
+      color: #333;
+    }
+
+
+    input, select {
+      display: block;
+      width: 90%;
+      padding: 6px;
+      margin-bottom: 10px;
+    }
+
+    button {
+      padding: 6px 12px;
+      margin-right: 6px;
+      cursor: pointer;
+    }
+
+
+
+    .list {
+      margin-top: 15px;
+    }
+
+
+    .item {
+      padding: 8px;
+      border: 1px solid #ccc;
+      border-radius: 5px;
+      margin-bottom: 8px;
+    }
+  </style>
+</head>
+<body>
+
+
+
+  <!--Left side: Category Manager-->
+  <div class="section">
+    <h2>Category Manager</h2>
+    <input type="text" id="categoryInput" placeholder="Enter category name">
+    <button onclick="validateCategory()">Add Category</button>
+
+    <div class="list">
+      <div class="item">Beverages <button>Edit</button> <button>Delete</button></div>
+      <div class="item">Main Course <button>Edit</button> <button>Delete</button></div>
+      <div class="item">Desserts <button>Edit</button> <button>Delete</button></div>
+    </div>
+  </div>
+
+  <!--Right side: Menu Manager-->
+
+  <div class="section">
+    <h2>Menu Manager</h2>
+    <input type="text" id="itemName" placeholder="Item name">
+    <input type="text" id="itemCategory" placeholder="Category">
+    <input type="text" id="itemTag" placeholder="Tag (e.g. Vegan, Spicy)">
+    <input type="number" id="itemPrice" placeholder="Price">
+    <input type="url" id="itemImage" placeholder="Image URL">
+    <button onclick="validateMenu()">Add Item</button>
+
+    <div class="list">
+      <div class="item">
+        Burger - Main Course - Spicy - 150
+        <button>Edit</button> <button>Delete</button>
+      </div>
+      <div class="item">
+        Ice Cream - Desserts - Vegan - 100
+        <button>Edit</button> <button>Delete</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    function validateCategory() {
+      let category = document.getElementById("categoryInput").value.trim();
+      if (category === "") {
+        alert("Category name cannot be empty!");
+        return false;
+      }
+      alert("Category validated: " + category);
+      return true;
+    }
+
+    function validateMenu() {
+      let name = document.getElementById("itemName").value.trim();
+      let category = document.getElementById("itemCategory").value.trim();
+      let tag = document.getElementById("itemTag").value.trim();
+      let price = document.getElementById("itemPrice").value;
+      let image = document.getElementById("itemImage").value.trim();
+
+      if (name === "" || category === "" || tag === "" || price === "" || image === "") {
+        alert("All fields are required!");
+        return false;
+      }
+      if (isNaN(price) || price <= 0) {
+        alert("Please enter a valid price!");
+        return false;
+      }
+      try {
+        new URL(image);
+      } catch (_) {
+        alert("Please enter a valid image URL!");
+        return false;
+      }
+
+      
+      return true;
+    }
+  </script>
+</body>
+</html>
+
