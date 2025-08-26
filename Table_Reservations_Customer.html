@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Customer Table Reservation</title>
+  <style>
+    body { font-family: Arial, sans-serif; margin: 20px; background:#f8f9fa; justify-items: center;}
+    h1 { color: darkgreen; text-align: center; }
+    .form-container {
+      border: 1px solid #ccc;
+      background: white;
+      padding: 15px;
+      border-radius: 8px;
+      width: 350px;
+    }
+    label { display:block; margin-top: 8px; font-weight:bold; }
+    input, select, textarea { width:95%; padding:6px; margin-top:4px; }
+    button { margin-top:10px; padding:8px 15px; cursor:pointer; }
+    .error { color:red; font-size:12px; }
+    .success { color:green; margin-top:10px; }
+  </style>
+</head>
+<body>
+  <h1>Reserve Your Table</h1>
+  <div class="form-container">
+    <label>Name:</label>
+    <input type="text" id="custName">
+    <div class="error" id="nameError"></div>
+
+    <label>Phone:</label>
+    <input type="text" id="custPhone" maxlength="11">
+    <div class="error" id="phoneError"></div>
+
+    <label>Date:</label>
+    <input type="date" id="custDate">
+    <div class="error" id="dateError"></div>
+
+    <label>Time:</label>
+    <input type="time" id="custTime">
+    <div class="error" id="timeError"></div>
+
+    <label>Number of People:</label>
+    <select id="custPeople">
+      <option value="">Select</option>
+      <option>1</option>
+      <option>2</option>
+      <option>3</option>
+      <option>4</option>
+      <option>5</option>
+      <option>6+</option>
+    </select>
+    <div class="error" id="peopleError"></div>
+
+    <label>Special Request:</label>
+    <textarea id="custRequest"></textarea>
+
+    <div style="text-align: center;"><button onclick="submitReservation()">Reserve</button></div>
+    <div id="successMsg" class="success"></div>
+  </div>
+
+  <script>
+    function validateForm(name,phone,date,time,people){
+      let valid=true;
+      document.getElementById("nameError").textContent="";
+      document.getElementById("phoneError").textContent="";
+      document.getElementById("dateError").textContent="";
+      document.getElementById("timeError").textContent="";
+      document.getElementById("peopleError").textContent="";
+
+      if(name.trim()===""){ document.getElementById("nameError").textContent="Name required"; valid=false; }
+      if(!/^[0-9]{11}$/.test(phone)){ document.getElementById("phoneError").textContent="Valid 11-digit phone required"; valid=false; }
+      if(date===""){ document.getElementById("dateError").textContent="Select date"; valid=false; }
+      if(time===""){ document.getElementById("timeError").textContent="Select time"; valid=false; }
+      if(people===""){ document.getElementById("peopleError").textContent="Select number of people"; valid=false; }
+      return valid;
+    }
+
+    function submitReservation(){
+      const name=document.getElementById("custName").value;
+      const phone=document.getElementById("custPhone").value;
+      const date=document.getElementById("custDate").value;
+      const time=document.getElementById("custTime").value;
+      const people=document.getElementById("custPeople").value;
+      const req=document.getElementById("custRequest").value;
+
+      if(!validateForm(name,phone,date,time,people)) return;
+
+      document.getElementById("successMsg").textContent=
+        "Reservation request sent for "+name+" on "+date+" at "+time+" for "+people+" people.";
+    }
+
+
+    
+    document.getElementById("custName").addEventListener("input", function() {
+      if(this.value.trim() === "") document.getElementById("nameError").textContent="Name required";
+      else document.getElementById("nameError").textContent="";
+    });
+
+    document.getElementById("custPhone").addEventListener("input", function() {
+      if(!/^[0-9]{0,11}$/.test(this.value)) this.value = this.value.slice(0,11); // limit max 11 digits
+      if(this.value.length === 11) 
+      document.getElementById("phoneError").textContent="";
+    });
+
+    document.getElementById("custDate").addEventListener("change", function() {
+      if(this.value !== "") document.getElementById("dateError").textContent="";
+    });
+
+    document.getElementById("custTime").addEventListener("change", function() {
+      if(this.value !== "") document.getElementById("timeError").textContent="";
+    });
+
+    document.getElementById("custPeople").addEventListener("change", function() {
+      if(this.value !== "") document.getElementById("peopleError").textContent="";
+    });
+  </script>
+</body>
+</html>
+
